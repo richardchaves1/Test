@@ -1,0 +1,21 @@
+{
+  "name": "devguide-assistant",
+  "version": "1.0.0",
+  "description": "AI chat assistant for city code, zoning, permitting, inspections, and development incentives",
+  "main": "server.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "dompurify": "^3.5.0",
+    "express": "^5.2.1",
+    "marked": "^15.0.12"
+  }
+}

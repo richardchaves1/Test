@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DevGuide</title>
+  <meta name="description" content="AI assistant for city code, zoning, permitting, inspections, and development incentives.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/marked.min.js" defer></script>
+  <script src="/vendor/purify.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 21V9l6-4v4l6-4v16M15 21V11h6v10M3 21h18M6 13h2M6 17h2M11 13h1M11 17h1M17.5 14h1M17.5 18h1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <h1>DevGuide</h1>
+        <p class="tagline">City code · permits · inspections · incentives</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="profileToggle" aria-expanded="false" aria-controls="profilePanel">Project</button>
+      <button type="button" class="btn ghost" id="newChat">New chat</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="profile" id="profilePanel" aria-label="Project profile">
+      <h2>Project profile</h2>
+      <p class="hint">Optional. The assistant uses this as context for every answer, so it can look up the right city's rules.</p>
+      <form id="profileForm" autocomplete="off">
+        <label>Jurisdiction <span>city/county, state</span>
+          <input name="jurisdiction" placeholder="e.g. Austin, TX">
+        </label>
+        <label>Site address or parcel
+          <input name="address" placeholder="e.g. 1200 E 6th St">
+        </label>
+        <label>Project type
+          <select name="projectType">
+            <option value="">—</option>
+            <option>Single-family / ADU</option>
+            <option>Multifamily residential</option>
+            <option>Mixed-use</option>
+            <option>Office</option>
+            <option>Retail / restaurant</option>
+            <option>Industrial / warehouse</option>
+            <option>Hotel / hospitality</option>
+            <option>Parking facility</option>
+            <option>Adaptive reuse / renovation</option>
+            <option>Subdivision / land development</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Size / scope
+          <input name="size" placeholder="e.g. 120 units, 5 stories, 0.8 acres">
+        </label>
+        <label>Current stage
+          <select name="stage">
+            <option value="">—</option>
+            <option>Site selection / due diligence</option>
+            <option>Entitlements / zoning</option>
+            <option>Design / plan review</option>
+            <option>Permitting</option>
+            <option>Under construction / inspections</option>
+            <option>Certificate of occupancy</option>
+          </select>
+        </label>
+        <label>Other notes
+          <textarea name="notes" rows="3" placeholder="Current zoning, financing plans, known constraints…"></textarea>
+        </label>
+        <p class="saved" id="profileSaved" aria-live="polite"></p>
+      </form>
+    </aside>
+
+    <main class="chat">
+      <div class="messages" id="messages" aria-live="polite">
+        <section class="empty" id="emptyState">
+          <h2>What are you building?</h2>
+          <p>Ask about zoning, entitlements, permits, inspections, fees, or incentives. Set your city in <strong>Project</strong> and DevGuide will look up and cite the local code.</p>
+          <div class="starters" id="starters">
+            <button type="button">What approvals do I need to build a 60-unit apartment building, and in what order?</button>
+            <button type="button">Walk me through the typical building inspection sequence for new construction.</button>
+            <button type="button">What incentives could help finance an affordable housing project?</button>
+            <button type="button">How do I find out what my parcel is zoned for and what I can build there?</button>
+            <button type="button">What's the difference between a variance, a conditional use permit, and a rezoning?</button>
+            <button type="button">What fees should I budget for besides the building permit?</button>
+          </div>
+        </section>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Ask a question…" aria-label="Message" maxlength="20000"></textarea>
+        <button type="submit" class="btn primary" id="sendBtn" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7-8-1z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <p class="disclaimer">DevGuide provides general information, not legal, engineering, or tax advice. Confirm requirements with the local jurisdiction.</p>
+    </main>
+  </div>
+</body>
+</html>

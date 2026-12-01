@@ -19,3 +19,23 @@ services:
     # Note: the free tier has an ephemeral disk — the SQLite database resets on
     # each deploy/restart, which is fine for testing. For production, attach a
     # persistent disk (paid plans) and set PCA_DATA_DIR to its mount path.
+
+  # DevGuide — AI assistant for city code, permitting, inspections & incentives.
+  - type: web
+    name: devguide-assistant
+    runtime: node
+    plan: free
+    branch: claude/affectionate-lovelace-kg41tf
+    rootDir: dev-assistant
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: '22.12.0'
+      # Paste your Anthropic API key in the Render dashboard when prompted.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Users must enter this code to chat (each question costs API usage).
+      # Find the generated value in the Render dashboard and share it with your team.
+      - key: DEVGUIDE_ACCESS_CODE
+        generateValue: true
